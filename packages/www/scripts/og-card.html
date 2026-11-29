@@ -1,0 +1,283 @@
+<!doctype html>
+<!--
+  Source for public/og.png (the link-preview image).
+  Screenshot this page at 1200×630 @2×, then downscale to 1200×630.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lightfin share preview</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #0b1016;
+        color: #f3f3ef;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        background:
+          radial-gradient(ellipse 560px 420px at 74% 58%, rgba(38, 166, 154, 0.16), transparent 70%),
+          radial-gradient(ellipse 780px 520px at 86% 8%, #2c292e 0%, transparent 68%),
+          #0b1016;
+      }
+      .brand {
+        position: absolute;
+        top: 52px;
+        left: 64px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 32px;
+        font-weight: 720;
+        letter-spacing: -0.045em;
+        line-height: 1;
+      }
+      .brand svg { display: block; width: 36px; height: 36px; }
+      .copy {
+        position: absolute;
+        left: 64px;
+        top: 196px;
+        width: 500px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 58px;
+        line-height: 0.98;
+        font-weight: 590;
+        letter-spacing: -0.062em;
+      }
+      h1 em {
+        display: inline-block;
+        margin-top: 6px;
+        color: #fac593;
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic;
+        font-weight: 400;
+        letter-spacing: -0.045em;
+      }
+      .lede {
+        margin: 26px 0 0;
+        max-width: 28ch;
+        color: #bac2ca;
+        font-size: 22px;
+        line-height: 1.35;
+        letter-spacing: -0.015em;
+      }
+      .url {
+        position: absolute;
+        left: 64px;
+        bottom: 48px;
+        color: #8b98a3;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 16px;
+        letter-spacing: 0.01em;
+      }
+      .panel {
+        position: absolute;
+        top: 78px;
+        right: 52px;
+        width: 548px;
+        height: 474px;
+        border-radius: 16px;
+        background: #131722;
+        border: 1px solid #2a2e39;
+        box-shadow:
+          0 30px 70px rgba(0, 0, 0, 0.38),
+          0 0 0 1px rgba(255, 255, 255, 0.03);
+        overflow: hidden;
+      }
+      .panel svg { display: block; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+          <path fill="#f3f3ef" d="M54.3 40.83c-2.93.71-5.98.71-8.99.7 4.54-1.38 8.83-3.62 12.55-6.57 1.57-1.24 3.06-2.63 4.04-4.37 1.37-2.45 1.6-5.36 1.54-8.16-.12-5.1-1.13-10.18-2.97-14.94a44.85 44.85 0 0 1-4.39 17.61c1.27-8.39 2.25-17.3-1.1-25.1-1.76 8.63-6.71 16.44-13.17 22.43-6.47 5.99-14.39 10.24-22.68 13.23 2.85-3.46 4.46-7.92 4.45-12.41a33.76 33.76 0 0 1-11.72 14.64c-1.78 1.25-3.69 2.33-5.34 3.74A17.14 17.14 0 0 0 .73 52.17c-.25 1.8-.16 3.7.35 5.44 12.8-14.87 31.51-19.42 31.51-19.42C15.06 48.1 6.63 55.72 2.56 60.67c.33.43.69.84 1.11 1.2 2.1 1.78 5.03 2.28 7.78 2.08s5.4-1.02 8.1-1.59c7.88-1.68 16.46-1.41 23.36-5.57-4.21 1.92-6.57.99-11.04-.2-2.21-.59-4.75-.81-7.84-4.01 5.4 1.16 10.87 2.33 16.39 2.03 5.51-.3 11.16-2.26 14.78-6.43 3.01-3.46 4.32-8.04 6.62-12.01-1.74 2.46-4.59 3.96-7.52 4.66"/>
+        </svg>
+        Lightfin
+      </div>
+      <div class="copy">
+        <h1>Financial charts,<br /><em>without the weight.</em></h1>
+        <p class="lede">Candlesticks, indicators, and drawing tools. Zero dependencies.</p>
+      </div>
+      <div class="url">lightfin.io</div>
+      <div class="panel" id="panel"></div>
+    </div>
+    <script>
+      // A composed session: a base, a selloff, a rally, a pullback, then a
+      // breakout. Fixed so the share image doesn't shift between renders.
+      const raw = [
+        [52, 50, 54, 48],
+        [50, 53, 55, 49],
+        [53, 49, 54, 47],
+        [49, 51, 53, 47],
+        [51, 47, 52, 45],
+        [47, 44, 49, 42],
+        [44, 46, 48, 42],
+        [46, 43, 47, 41],
+        [43, 40, 44, 37],
+        [40, 42, 44, 38],
+        [42, 47, 49, 41],
+        [47, 52, 54, 46],
+        [52, 49, 55, 48],
+        [49, 56, 58, 48],
+        [56, 61, 63, 54],
+        [61, 58, 64, 56],
+        [58, 64, 66, 57],
+        [64, 69, 71, 62],
+        [69, 66, 72, 64],
+        [66, 61, 68, 59],
+        [61, 63, 65, 59],
+        [63, 68, 70, 62],
+        [68, 73, 75, 66],
+        [73, 70, 76, 68],
+        [70, 75, 77, 69],
+        [75, 80, 82, 73],
+        [80, 77, 82, 75],
+        [77, 83, 85, 76],
+      ]
+      const volumes = [
+        0.42, 0.38, 0.5, 0.36, 0.55, 0.62, 0.4, 0.48, 0.7, 0.44, 0.58, 0.66,
+        0.52, 0.74, 0.8, 0.6, 0.72, 0.86, 0.58, 0.9, 0.5, 0.64, 0.78, 0.56,
+        0.7, 0.84, 0.48, 0.76,
+      ]
+      const candles = raw.map(([open, close, high, low], i) => ({
+        open,
+        close,
+        high,
+        low,
+        vol: volumes[i],
+      }))
+      const n = candles.length
+
+      let ema = candles[0].close
+      const k = 2 / 9
+      const ma = candles.map((c) => {
+        ema = c.close * k + ema * (1 - k)
+        return ema
+      })
+
+      const W = 548
+      const H = 474
+      const plot = { x: 18, y: 48, w: 428, h: 328 }
+      const volBox = { x: 18, y: 390, w: 428, h: 56 }
+      const lows = candles.map((c) => c.low)
+      const highs = candles.map((c) => c.high)
+      const min = Math.min(...lows) - 3
+      const max = Math.max(...highs) + 3
+      const yOf = (v) => plot.y + ((max - v) / (max - min)) * plot.h
+      const slot = plot.w / n
+      const bodyW = Math.max(6, slot * 0.62)
+      const xOf = (i) => plot.x + slot * i + slot / 2
+
+      const priceOf = (v) => 64120 + (v - 20) * 48
+      const fmt = (v) =>
+        priceOf(v).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })
+
+      const last = candles[n - 1]
+      const first = candles[0]
+      const change = ((priceOf(last.close) - priceOf(first.open)) / priceOf(first.open)) * 100
+      const upColor = '#26a69a'
+      const downColor = '#ef5350'
+      const changeColor = change >= 0 ? upColor : downColor
+      const sign = change >= 0 ? '+' : ''
+
+      const grid = [0.22, 0.42, 0.62, 0.82]
+        .map((g) => {
+          const y = plot.y + plot.h * g
+          return `<line x1="${plot.x}" y1="${y.toFixed(1)}" x2="${plot.x + plot.w}" y2="${y.toFixed(1)}" stroke="#243040" stroke-width="1"/>`
+        })
+        .join('')
+
+      const volumeMax = Math.max(...candles.map((c) => c.vol))
+      const volume = candles
+        .map((c, i) => {
+          const h = Math.max(3, (c.vol / volumeMax) * volBox.h)
+          const x = xOf(i) - bodyW / 2
+          const y = volBox.y + volBox.h - h
+          const color = c.close >= c.open ? 'rgba(38,166,154,0.55)' : 'rgba(239,83,80,0.5)'
+          return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bodyW.toFixed(1)}" height="${h.toFixed(1)}" fill="${color}"/>`
+        })
+        .join('')
+
+      const bodies = candles
+        .map((c, i) => {
+          const up = c.close >= c.open
+          const color = up ? upColor : downColor
+          const x = xOf(i)
+          const yHigh = yOf(c.high)
+          const yLow = yOf(c.low)
+          const yOpen = yOf(c.open)
+          const yClose = yOf(c.close)
+          const top = Math.min(yOpen, yClose)
+          const h = Math.max(1.5, Math.abs(yClose - yOpen))
+          return `<line x1="${x.toFixed(1)}" y1="${yHigh.toFixed(1)}" x2="${x.toFixed(1)}" y2="${yLow.toFixed(1)}" stroke="${color}" stroke-width="1.4"/>
+            <rect x="${(x - bodyW / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${bodyW.toFixed(1)}" height="${h.toFixed(1)}" fill="${color}"/>`
+        })
+        .join('')
+
+      const maPath = ma
+        .map((v, i) => `${i === 0 ? 'M' : 'L'} ${xOf(i).toFixed(1)} ${yOf(v).toFixed(1)}`)
+        .join(' ')
+
+      const swingLow = { i: 8, v: candles[8].low }
+      const swingHigh = { i: 22, v: candles[22].high }
+      const x1 = xOf(swingLow.i)
+      const y1 = yOf(swingLow.v)
+      const x2 = xOf(swingHigh.i)
+      const y2 = yOf(swingHigh.v)
+      const dx = x2 - x1
+      const dy = y2 - y1
+      let tx2 = Math.min(plot.x + plot.w - 8, x2 + dx * 0.42)
+      let ty2 = y2 + dy * ((tx2 - x2) / dx)
+      if (ty2 < plot.y + 6) {
+        tx2 = x2 + dx * ((plot.y + 6 - y2) / dy)
+        ty2 = plot.y + 6
+      }
+
+      const lastY = yOf(last.close)
+      const lastPrice = fmt(last.close)
+      const headerPrice = priceOf(last.close).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })
+
+      const months = ['Apr', 'May', 'Jun', 'Jul']
+      const times = months
+        .map((label, i) => {
+          const x = plot.x + (plot.w / (months.length - 1)) * i
+          const anchor = i === 0 ? 'start' : i === months.length - 1 ? 'end' : 'middle'
+          return `<text x="${x.toFixed(1)}" y="468" fill="#7f8e99" font-size="12" font-family="ui-monospace, SF Mono, Menlo, monospace" text-anchor="${anchor}">${label}</text>`
+        })
+        .join('')
+
+      document.getElementById('panel').innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+          <text x="18" y="28" fill="#d1d4dc" font-size="15" font-family="system-ui, -apple-system, sans-serif" font-weight="650">BTC/USDT</text>
+          <text x="108" y="28" fill="${changeColor}" font-size="15" font-family="ui-monospace, SF Mono, Menlo, monospace" font-weight="650">${headerPrice}</text>
+          <text x="${W - 18}" y="28" fill="${changeColor}" font-size="14" font-family="ui-monospace, SF Mono, Menlo, monospace" text-anchor="end">${sign}${change.toFixed(1)}%</text>
+          ${grid}
+          <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${tx2.toFixed(1)}" y2="${ty2.toFixed(1)}" stroke="#fac593" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="${plot.x}" y1="${lastY.toFixed(1)}" x2="${plot.x + plot.w}" y2="${lastY.toFixed(1)}" stroke="#a8f2cd" stroke-width="1" stroke-dasharray="3 4" opacity="0.9"/>
+          ${volume}
+          <line x1="${plot.x}" y1="${volBox.y - 10}" x2="${plot.x + plot.w}" y2="${volBox.y - 10}" stroke="#2a2e39" stroke-width="1"/>
+          ${bodies}
+          <path d="${maPath}" fill="none" stroke="#a8f2cd" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3.4" fill="#131722" stroke="#fac593" stroke-width="1.6"/>
+          <circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3.4" fill="#131722" stroke="#fac593" stroke-width="1.6"/>
+          <rect x="${plot.x + plot.w + 8}" y="${(lastY - 12).toFixed(1)}" width="78" height="24" rx="4" fill="#a8f2cd"/>
+          <text x="${plot.x + plot.w + 47}" y="${(lastY + 4.5).toFixed(1)}" fill="#09261f" font-size="12" font-family="ui-monospace, SF Mono, Menlo, monospace" font-weight="700" text-anchor="middle">${lastPrice}</text>
+          ${times}
+        </svg>`
+    </script>
+  </body>
+</html>

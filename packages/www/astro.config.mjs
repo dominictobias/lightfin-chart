@@ -3,11 +3,16 @@ import react from '@astrojs/react'
 import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
 
+const site = 'https://lightfin.io'
+const ogImage = new URL('/og.png', site).href
+const ogAlt =
+  'Lightfin wordmark beside a candlestick chart. Financial charts, without the weight.'
+
 // The marketing landing page lives at `/` (src/pages/index.astro); Starlight
 // owns every /docs/* route. Docs content is nested under content/docs/docs/ so
 // its slugs carry the `docs/` prefix, leaving the root free for marketing.
 export default defineConfig({
-  site: 'https://lightfin.io',
+  site,
   integrations: [
     react(),
     starlight({
@@ -15,6 +20,15 @@ export default defineConfig({
       favicon: '/favicon.svg',
       description:
         'A small, dependency-free web charting library with TradingView-grade candlesticks, indicators and drawing tools.',
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: ogImage } },
+        { tag: 'meta', attrs: { property: 'og:image:type', content: 'image/png' } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: ogAlt } },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: ogImage } },
+        { tag: 'meta', attrs: { name: 'twitter:image:alt', content: ogAlt } },
+      ],
       social: [
         {
           icon: 'github',

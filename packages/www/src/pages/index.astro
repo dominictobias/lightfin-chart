@@ -75,6 +75,14 @@ const perf = [
 ]
 
 const install = `npm i @lightfin/core`
+const site = Astro.site ?? new URL('https://lightfin.io')
+const pageUrl = new URL('/', site).href
+const ogImage = new URL('/og.png', site).href
+const title = 'Lightfin — a small, fast web charting library'
+const description =
+  'A dependency-free web charting library with professional-grade candlesticks, indicators and drawing tools. Vanilla-TS core, Canvas2D, React bindings.'
+const ogAlt =
+  'Lightfin wordmark beside a candlestick chart. Financial charts, without the weight.'
 const snippet = `import { createChart } from '@lightfin/core'
 
 const chart = createChart(document.querySelector('#chart'), {
@@ -98,11 +106,23 @@ chart.addCandlestickSeries().setData(bars)`
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Lightfin — a small, fast web charting library</title>
-    <meta
-      name="description"
-      content="A dependency-free web charting library with professional-grade candlesticks, indicators and drawing tools. Vanilla-TS core, Canvas2D, React bindings."
-    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:site_name" content="Lightfin" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
   </head>
   <body>
     <header class="nav">
